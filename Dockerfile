@@ -5,13 +5,14 @@ ENV USER_ID=999
 USER root
 ADD run.sh /
 
-RUN echo 'https://dl-cdn.alpinelinux.org/alpine/v3.20/main/' > /etc/apk/repositories \
+RUN echo 'https://dl-cdn.alpinelinux.org/alpine/v3.22/main/' > /etc/apk/repositories \
     && apk add --no-cache openssl \
     && apk update \
     && apk upgrade
 
 RUN chown ${USER_ID}:0 \
-    /etc/cassandra-reaper/cassandra-reaper.yml \
+    /etc/cassandra-reaper/config/cassandra-reaper.yml \
+    /etc/cassandra-reaper/config/shiro.ini \
     /usr/local/lib/cassandra-reaper.jar \
     /usr/local/bin/entrypoint.sh \
     /usr/local/bin/configure-persistence.sh \
