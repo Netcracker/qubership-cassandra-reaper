@@ -1,4 +1,4 @@
-FROM thelastpickle/cassandra-reaper:4.0.0-beta1
+FROM thelastpickle/cassandra-reaper:3.8.0
 
 ENV USER_ID=999
 
@@ -18,15 +18,14 @@ RUN chown ${USER_ID}:0 \
     /usr/local/bin/configure-webui-authentication.sh \
     /usr/local/bin/configure-metrics.sh \
     /usr/local/bin/configure-jmx-credentials.sh \
-    /usr/local/bin/spreaper \
     /etc/cassandra-reaper/shiro.ini && \
     chown -R ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
     /usr/local/bin/entrypoint.sh \
     /etc/cassandra-reaper/shiro \
-    /var/log/cassandra-reaper \
+    /var/log/cassandra-reaper
 
-    RUN chmod +x /run.sh
+RUN chmod +x /run.sh
 RUN chown ${USER_ID}:0 /run.sh
 
 RUN chmod 777 /etc/cassandra-reaper/
