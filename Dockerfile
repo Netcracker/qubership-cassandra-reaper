@@ -23,7 +23,8 @@ RUN chown ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
     /usr/local/bin/entrypoint.sh \
     /etc/cassandra-reaper/shiro \
-    /var/log/cassandra-reaper
+    /var/log/cassandra-reaper \
+    /etc/cassandra-reaper/config
 
 RUN chmod +x /run.sh
 RUN chown ${USER_ID}:0 /run.sh
