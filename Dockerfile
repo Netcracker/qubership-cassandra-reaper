@@ -1,4 +1,4 @@
-FROM thelastpickle/cassandra-reaper:3.8.0
+FROM thelastpickle/cassandra-reaper:4.0.0-beta1
 
 ENV USER_ID=999
 
@@ -23,8 +23,7 @@ RUN chown ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
     /usr/local/bin/entrypoint.sh \
     /etc/cassandra-reaper/shiro \
-    /var/log/cassandra-reaper \
-    /etc/cassandra-reaper/config
+    /var/log/cassandra-reaper
 
 RUN chmod +x /run.sh
 RUN chown ${USER_ID}:0 /run.sh
