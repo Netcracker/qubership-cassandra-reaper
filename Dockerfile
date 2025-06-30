@@ -11,14 +11,14 @@ RUN echo 'https://dl-cdn.alpinelinux.org/alpine/v3.20/main/' > /etc/apk/reposito
     && apk upgrade
 
 RUN chown ${USER_ID}:0 \
-    /etc/cassandra-reaper/cassandra-reaper.yml \
+    /etc/cassandra-reaper/config/cassandra-reaper.yml \
     /usr/local/lib/cassandra-reaper.jar \
     /usr/local/bin/entrypoint.sh \
     /usr/local/bin/configure-persistence.sh \
     /usr/local/bin/configure-webui-authentication.sh \
     /usr/local/bin/configure-metrics.sh \
     /usr/local/bin/configure-jmx-credentials.sh \
-    /etc/cassandra-reaper/shiro.ini && \
+    /etc/cassandra-reaper/config/shiro.ini && \
     chown -R ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
     /usr/local/bin/entrypoint.sh \
