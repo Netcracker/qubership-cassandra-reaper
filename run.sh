@@ -9,7 +9,5 @@ fi
 
 cp --remove-destination /etc/cassandra-reaper-temp/cassandra-reaper.yml /etc/cassandra-reaper/
 
-mkdir -p /etc/cassandra-reaper/config
-
 #call original entrypoint
 exec /usr/local/bin/entrypoint.sh cassandra-reaper
