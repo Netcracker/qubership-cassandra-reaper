@@ -21,7 +21,6 @@ RUN chown ${USER_ID}:0 \
     /usr/local/bin/configure-webui-authentication.sh \
     /usr/local/bin/configure-metrics.sh \
     /usr/local/bin/configure-jmx-credentials.sh \
-    /usr/local/bin/spreaper \
     /etc/cassandra-reaper/shiro.ini && \
     chown -R ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
