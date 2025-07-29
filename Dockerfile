@@ -1,4 +1,4 @@
-FROM thelastpickle/cassandra-reaper:3.8.0
+FROM thelastpickle/cassandra-reaper:4.0.0-beta4
 
 ENV USER_ID=999
 
