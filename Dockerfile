@@ -15,10 +15,8 @@ RUN chown ${USER_ID}:0 \
     /usr/local/lib/cassandra-reaper.jar \
     /usr/local/bin/entrypoint.sh \
     /usr/local/bin/configure-persistence.sh \
-    /usr/local/bin/configure-webui-authentication.sh \
     /usr/local/bin/configure-metrics.sh \
-    /usr/local/bin/configure-jmx-credentials.sh \
-    /etc/cassandra-reaper/shiro.ini && \
+    /usr/local/bin/configure-jmx-credentials.sh && \
     chown -R ${USER_ID}:0 \
     /var/lib/cassandra-reaper \
     /usr/local/bin/entrypoint.sh \
