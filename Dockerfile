@@ -5,7 +5,11 @@ ENV USER_ID=999
 USER root
 ADD run.sh /
 
+<<<<<<< HEAD
 RUN echo 'https://dl-cdn.alpinelinux.org/alpine/v3.22/main/' > /etc/apk/repositories \
+=======
+RUN echo 'https://dl-cdn.alpinelinux.org/alpine/edge/main/' > /etc/apk/repositories \
+>>>>>>> 175c4743d1e8ecbc361fbc34f7158c795f1bab80
     && apk add --no-cache openssl \
     && apk update \
     && apk upgrade
